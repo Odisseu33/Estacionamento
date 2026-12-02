@@ -43,6 +43,7 @@ public class DadosIniciais implements CommandLineRunner {
             usuarios.save(admin);
         }
 
+        veiculos.bloquearEntradas();
         var agora = LocalDateTime.now().withNano(0);
         adicionar("ETC1A01", "Chevrolet Onix", "Prata", agora.minusMinutes(85), null);
         adicionar("ETC2B02", "Fiat Argo", "Branco", agora.minusMinutes(40), null);
@@ -52,7 +53,7 @@ public class DadosIniciais implements CommandLineRunner {
     }
 
     private void adicionar(String placa, String modelo, String cor, LocalDateTime entrada, LocalDateTime saida) {
-        if (veiculos.existsByPlacaIgnoreCase(placa)
+        if (veiculos.existePlaca(placa, false)
                 || (saida == null && veiculos.countByHoraSaidaIsNull() >= capacidade)) {
             return;
         }
