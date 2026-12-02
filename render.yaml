@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: estacionamento-etec
+    runtime: docker
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: TZ
+        value: America/Sao_Paulo
