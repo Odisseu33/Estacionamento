@@ -1,0 +1,5 @@
+.git
+target
+database
+*.mv.db
+.env*

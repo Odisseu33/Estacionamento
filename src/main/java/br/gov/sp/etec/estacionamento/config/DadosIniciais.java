@@ -19,13 +19,16 @@ public class DadosIniciais implements CommandLineRunner {
     private final VeiculoRepository veiculos;
     private final PasswordEncoder encoder;
     private final int capacidade;
+    private final String senhaInicial;
 
     public DadosIniciais(UsuarioRepository usuarios, VeiculoRepository veiculos,
-                         PasswordEncoder encoder, @Value("${estacionamento.vagas:50}") int capacidade) {
+                         PasswordEncoder encoder, @Value("${estacionamento.vagas:50}") int capacidade,
+                         @Value("${ADMIN_PASSWORD:Admin}") String senhaInicial) {
         this.usuarios = usuarios;
         this.veiculos = veiculos;
         this.encoder = encoder;
         this.capacidade = capacidade;
+        this.senhaInicial = senhaInicial;
     }
 
     @Override
@@ -39,7 +42,7 @@ public class DadosIniciais implements CommandLineRunner {
             var admin = new UsuarioEntity();
             admin.setNome("Administrador");
             admin.setEmail("Admin");
-            admin.setSenhaHash(encoder.encode("Admin"));
+            admin.setSenhaHash(encoder.encode(senhaInicial));
             usuarios.save(admin);
         }
 
