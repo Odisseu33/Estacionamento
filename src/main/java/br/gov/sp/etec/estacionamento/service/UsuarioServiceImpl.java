@@ -5,6 +5,7 @@ import br.gov.sp.etec.estacionamento.model.Usuario;
 import br.gov.sp.etec.estacionamento.repository.UsuarioRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.util.List;
 
@@ -14,6 +15,9 @@ public class UsuarioServiceImpl implements UsuarioService {
     @Autowired
     private UsuarioRepository repository;
 
+    @Autowired
+    private PasswordEncoder encoder;
+
     @Override
     public String cadastrarUsuario(Usuario usuario) {
         UsuarioEntity entity = new UsuarioEntity();
@@ -22,7 +26,7 @@ public class UsuarioServiceImpl implements UsuarioService {
         entity.setEmail(usuario.getEmail());
         entity.setData_nascimento(usuario.getData_nascimento());
         entity.setTelefone(usuario.getTelefone());
-        entity.setSenha(usuario.getSenha());
+        entity.setSenhaHash(encoder.encode(usuario.getSenha()));
 
         repository.save(entity);
         return "Usuário cadastrado com sucesso!";
@@ -59,7 +63,6 @@ public class UsuarioServiceImpl implements UsuarioService {
         usuario.setCpf(entity.getCpf());
         usuario.setEmail(entity.getEmail());
         usuario.setTelefone(entity.getTelefone());
-        usuario.setSenha(entity.getSenha());
         usuario.setData_nascimento(entity.getData_nascimento());
         return usuario;
     }

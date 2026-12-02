@@ -3,27 +3,22 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Relatórios - Estacionamento</title>
-<link rel="stylesheet" href="/estacionamento.css">
+<link rel="stylesheet" th:href="@{/estacionamento.css}">
 </head>
 <body>
 <div class="app">
-<aside class="sidebar"><div class="brand">ESTACIONAMENTO</div><nav class="nav"><a class="" href="/painel">Dashboard</a>
-<a class="" href="/veiculos/registrar-entrada">Entrada</a>
-<a class="" href="/veiculos/saida">Saída</a>
-<a class="" href="/veiculos">Veículos</a>
-<a class="active" href="/relatorios">Relatórios</a></nav></aside>
+<aside th:replace="~{fragmentos/menu :: menu('relatorios')}"></aside>
 <main class="content">
   <div class="page-title">
     <h1>Relatórios</h1>
     <p>Histórico de entrada e saída dos veículos.</p>
   </div>
 
-  <section class="panel">
+  <section class="panel list-panel">
     <div class="filter">
-      <div class="field"><label>Placa</label><input id="filterPlate" placeholder="Digite a placa"></div>
-      <div class="field"><label>Data</label><input id="filterDate" type="date"></div>
-      <div></div>
-      <button class="btn" type="button" onclick="clearFilters()">Limpar filtros</button>
+      <div class="field"><label for="filterPlate">Placa</label><input id="filterPlate" placeholder="Digite a placa"></div>
+      <div class="field"><label for="filterDate">Data</label><input id="filterDate" type="date"></div>
+      <button class="btn secondary" type="button" onclick="clearFilters()">Limpar filtros</button>
     </div>
 
     <table class="table" id="reportTable">
@@ -31,7 +26,7 @@
         <tr><th>Placa</th><th>Modelo</th><th>Cor</th><th>Data</th><th>Entrada</th><th>Saída</th><th>Status</th></tr>
       </thead>
       <tbody>
-        <tr th:each="veiculo : ${veiculos}">
+        <tr class="registro" th:each="veiculo : ${veiculos}">
           <td th:text="${veiculo.placa}">ABC1D23</td>
           <td th:text="${veiculo.modelo}">Civic</td>
           <td th:text="${veiculo.cor}">Preto</td>
@@ -43,7 +38,7 @@
             <span th:if="${veiculo.horaSaida != null}">Finalizado</span>
           </td>
         </tr>
-        <tr th:if="${#lists.isEmpty(veiculos)}"><td colspan="7" style="text-align:center;padding:25px;color:#777780">Nenhum registro encontrado.</td></tr>
+        <tr id="semRegistros" th:hidden="${!#lists.isEmpty(veiculos)}"><td colspan="7" class="empty">Nenhum registro encontrado.</td></tr>
       </tbody>
     </table>
   </section>
@@ -53,13 +48,16 @@
 const plate=document.getElementById('filterPlate'), date=document.getElementById('filterDate');
 function filter(){
  const p=plate.value.toUpperCase(), d=date.value;
- document.querySelectorAll('#reportTable tbody tr').forEach(r=>{
-   if(!r.cells[0]) return;
+ const registros = document.querySelectorAll('#reportTable .registro');
+ let visiveis = 0;
+ registros.forEach(r=>{
    const okP=!p || r.cells[0].textContent.toUpperCase().includes(p);
    const raw=r.cells[3].textContent.trim(), parts=raw.split('/');
    const rd=parts.length===3?`${parts[2]}-${parts[1]}-${parts[0]}`:'';
-   r.style.display=okP && (!d || rd===d)?'':'none';
+   r.hidden = !(okP && (!d || rd===d));
+   if (!r.hidden) visiveis++;
  });
+ document.getElementById('semRegistros').hidden = visiveis > 0;
 }
 plate.addEventListener('input',filter); date.addEventListener('change',filter);
 function clearFilters(){plate.value='';date.value='';filter()}
