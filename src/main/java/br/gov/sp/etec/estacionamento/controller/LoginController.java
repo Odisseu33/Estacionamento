@@ -2,8 +2,6 @@ package br.gov.sp.etec.estacionamento.controller;
 
 import br.gov.sp.etec.estacionamento.model.Usuario;
 import br.gov.sp.etec.estacionamento.service.UsuarioService;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -12,8 +10,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 
 @Controller
 public class LoginController {
-
-    private static final Logger log = LoggerFactory.getLogger(LoginController.class);
 
     @Autowired
     private UsuarioService service;
@@ -40,7 +36,6 @@ public class LoginController {
             return "cadastrar";
         }
 
-        log.info("Cadastrando usuário: {}", usuario);
         service.cadastrarUsuario(usuario);
         return "cadastro-sucess";
     }
@@ -50,14 +45,8 @@ public class LoginController {
         return efetuarCadastro(usuario, model);
     }
 
-    @PostMapping("/autenticar")
-    public String autenticar(String email, String senha) {
-        Usuario usuario = service.buscaUsuarioPorEmail(email);
-
-        if (usuario != null && senha != null && senha.equals(usuario.getSenha())) {
-            return "redirect:/painel";
-        }
-
+    @GetMapping("/login/erro")
+    public String erroLogin() {
         return "erro";
     }
 }

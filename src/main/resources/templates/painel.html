@@ -2,13 +2,13 @@
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Dashboard | Estacionamento</title><link rel="stylesheet" href="/estacionamento.css">
+<title>Painel | Estacionamento</title><link rel="stylesheet" th:href="@{/estacionamento.css}">
 </head>
 <body>
 <div class="app">
-<aside class="sidebar"><div class="brand">ESTACIONAMENTO</div><nav class="nav"><a class="active" href="/painel">Dashboard</a><a class="" href="/veiculos/registrar-entrada">Entrada</a><a class="" href="/veiculos/saida">Saída</a><a class="" href="/veiculos">Veículos</a><a class="" href="/relatorios">Relatórios</a></nav></aside>
+<aside th:replace="~{fragmentos/menu :: menu('painel')}"></aside>
 <main class="content">
-  <div class="page-title"><h1>Dashboard</h1><p>Acompanhe a ocupação do estacionamento em tempo real.</p></div>
+  <div class="page-title"><h1>Painel</h1><p>Acompanhe a ocupação do estacionamento em tempo real.</p></div>
   <section class="cards">
     <div class="card"><div class="label">Ocupadas</div><div class="number" th:text="${ocupadas}">0</div></div>
     <div class="card"><div class="label">Disponíveis</div><div class="number" th:text="${disponiveis}">50</div></div>
@@ -43,8 +43,8 @@
         <span><i class="dot" style="background:#d5d5d5"></i><span th:text="${disponiveis}">50</span> livres</span>
       </div>
       <div class="actions">
-        <a class="button primary" href="/veiculos/registrar-entrada">Registrar entrada</a>
-        <a class="button secondary" href="/veiculos/saida">Registrar saída</a>
+        <a class="button primary" th:href="@{/veiculos/registrar-entrada}">Registrar entrada</a>
+        <a class="button secondary" th:href="@{/veiculos/saida}">Registrar saída</a>
       </div>
     </section>
   </div>
@@ -57,7 +57,7 @@
           <td th:text="${v.placa}"></td><td th:text="${v.modelo}"></td><td th:text="${v.cor}"></td>
           <td th:text="${v.horaEntrada != null ? #temporals.format(v.horaEntrada, 'HH:mm') : '-'}"></td>
           <td><span class="status"><i></i>Ativo</span></td>
-          <td><form method="post" th:action="@{/veiculos/saida/{id}(id=${v.id})}"><button class="exit-button" type="submit">Registrar saída</button></form></td>
+          <td><a class="exit-button" th:href="@{/veiculos/saida/{id}(id=${v.id})}">Registrar saída</a></td>
         </tr>
       </tbody>
     </table>

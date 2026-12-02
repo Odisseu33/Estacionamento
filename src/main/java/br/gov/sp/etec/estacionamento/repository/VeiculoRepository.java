@@ -9,5 +9,9 @@ import java.util.List;
 @Repository
 public interface VeiculoRepository extends JpaRepository<VeiculoEntity, Long> {
 
+    boolean existsByPlacaIgnoreCase(String placa);
+
+    long countByHoraSaidaIsNull();
+
     List<VeiculoEntity> findByHoraSaidaIsNull();
 }

@@ -16,10 +16,10 @@ public class VeiculoEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String Placa;
-    private String Modelo;
-    private String Cor;
-    private String Observacao;
+    private String placa;
+    private String modelo;
+    private String cor;
+    private String observacao;
     private LocalDateTime horaEntrada;
     private LocalDateTime horaSaida;
     private Boolean estacionado;
@@ -27,17 +27,17 @@ public class VeiculoEntity {
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
-    public String getPlaca() { return Placa; }
-    public void setPlaca(String placa) { this.Placa = placa; }
+    public String getPlaca() { return placa; }
+    public void setPlaca(String placa) { this.placa = placa; }
 
-    public String getModelo() { return Modelo; }
-    public void setModelo(String modelo) { this.Modelo = modelo; }
+    public String getModelo() { return modelo; }
+    public void setModelo(String modelo) { this.modelo = modelo; }
 
-    public String getCor() { return Cor; }
-    public void setCor(String cor) { this.Cor = cor; }
+    public String getCor() { return cor; }
+    public void setCor(String cor) { this.cor = cor; }
 
-    public String getObservacao() { return Observacao; }
-    public void setObservacao(String observacao) { this.Observacao = observacao; }
+    public String getObservacao() { return observacao; }
+    public void setObservacao(String observacao) { this.observacao = observacao; }
 
     public LocalDateTime getHoraEntrada() { return horaEntrada; }
     public void setHoraEntrada(LocalDateTime horaEntrada) { this.horaEntrada = horaEntrada; }

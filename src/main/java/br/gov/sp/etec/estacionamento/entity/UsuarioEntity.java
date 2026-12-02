@@ -21,6 +21,10 @@ public class UsuarioEntity {
     private String telefone;
     private String email;
     private String senha;
+    private String senhaHash;
+
+    public String getSenhaHash() { return senhaHash; }
+    public void setSenhaHash(String senhaHash) { this.senhaHash = senhaHash; }
     private LocalDate data_nascimento;
 
     public Long getId() {

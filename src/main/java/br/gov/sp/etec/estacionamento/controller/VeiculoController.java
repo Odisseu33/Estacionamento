@@ -61,13 +61,19 @@ public class VeiculoController {
     public String getVeiculo(@PathVariable Long id, Model model) {
         List<VeiculoEntity> veiculos = service.listaVeiculosEstacionados();
         model.addAttribute("veiculos", veiculos);
-        model.addAttribute("veiculo", service.buscaVeiculoPorId(id));
+        var selecionado = veiculos.stream().filter(v -> v.getId().equals(id)).findFirst();
+        if (selecionado.isEmpty()) {
+            return "redirect:/veiculos/saida?indisponivel";
+        }
+        model.addAttribute("veiculo", selecionado.get());
         return "registrar-saida";
     }
 
     @PostMapping("/saida/{id}")
     public String efetuarSaida(@PathVariable Long id) {
-        service.registrarSaida(id);
+        if (!service.registrarSaida(id)) {
+            return "redirect:/veiculos/saida?indisponivel";
+        }
         return "redirect:/painel";
     }
 }
