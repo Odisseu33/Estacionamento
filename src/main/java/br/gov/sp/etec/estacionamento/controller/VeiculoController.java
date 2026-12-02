@@ -9,6 +9,8 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
@@ -32,19 +34,24 @@ public class VeiculoController {
     }
 
     @PostMapping("/cadastrar")
-    public String cadastrar(Veiculo veiculo) {
-        if (service.listaVeiculosEstacionados().size() >= totalVagas) {
+    public String cadastrar(Veiculo veiculo, RedirectAttributes redirect) {
+        var resultado = service.cadastrarVeiculo(veiculo);
+        if (resultado == VeiculoService.ResultadoEntrada.REGISTRADA) {
+            return "redirect:/painel";
+        }
+        redirect.addFlashAttribute("veiculo", veiculo);
+        if (resultado == VeiculoService.ResultadoEntrada.LOTADO) {
             return "redirect:/veiculos/registrar-entrada?lotado=true";
         }
-
-        service.cadastrarVeiculo(veiculo);
-        // O redirect força o painel a consultar o banco novamente.
-        // Assim os cards, a tabela e o gráfico já refletem a nova entrada.
-        return "redirect:/painel";
+        String erro = resultado == VeiculoService.ResultadoEntrada.JA_ESTACIONADO
+                ? "Este veículo já está estacionado. Registre a saída antes de uma nova entrada."
+                : "Informe uma placa de até 7 caracteres, sem contar o hífen.";
+        redirect.addFlashAttribute("erroEntrada", erro);
+        return "redirect:/veiculos/registrar-entrada";
     }
 
     @GetMapping("/registrar-entrada")
-    public String registrarEntrada(Model model) {
+    public String registrarEntrada(@ModelAttribute Veiculo veiculo, Model model) {
         model.addAttribute("vagasDisponiveis",
                 Math.max(0, totalVagas - service.listaVeiculosEstacionados().size()));
         return "registrar-entrada";

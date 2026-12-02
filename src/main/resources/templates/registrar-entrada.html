@@ -18,23 +18,24 @@
           <div class="help">Vagas disponíveis: <strong th:text="${vagasDisponiveis}">50</strong>
           </div>
           <div class="alert" th:if="${param.lotado}">O estacionamento está lotado. Não é possível registrar outra entrada.</div>
-          <form method="post" th:action="@{/veiculos/cadastrar}">
+          <div class="alert" role="alert" th:if="${erroEntrada}" th:text="${erroEntrada}"></div>
+          <form method="post" th:object="${veiculo}" th:action="@{/veiculos/cadastrar}">
             <div class="form-grid">
               <div class="field">
                 <label for="placa">Placa</label>
-                <input type="text" id="placa" name="placa" maxlength="7" placeholder="Ex.: ABC1D23" required>
+                <input type="text" th:field="*{placa}" maxlength="8" placeholder="Ex.: ABC1D23" required>
               </div>
               <div class="field">
                 <label for="modelo">Modelo</label>
-                <input type="text" id="modelo" name="modelo" placeholder="Ex.: Corolla" required>
+                <input type="text" th:field="*{modelo}" placeholder="Ex.: Corolla" required>
               </div>
               <div class="field">
                 <label for="cor">Cor</label>
-                <input type="text" id="cor" name="cor" placeholder="Ex.: Preto" required>
+                <input type="text" th:field="*{cor}" placeholder="Ex.: Preto" required>
               </div>
               <div class="field">
                 <label for="observacao">Observações</label>
-                <input type="text" id="observacao" name="observacao" placeholder="Opcional">
+                <input type="text" th:field="*{observacao}" placeholder="Opcional">
               </div>
             </div>
             <div class="form-actions">
